@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<title>Olay Anı</title>
+<rect x="4" y="4" width="504" height="504" rx="116" fill="#0F0F12" stroke="#2A2A32" stroke-width="8"/>
+<g transform="translate(256 256) scale(1.0) translate(-256 -258)">
+<path d="M168 96 H344 A76 76 0 0 1 420 172 V276 A76 76 0 0 1 344 352 H252 L176 420 A10 10 0 0 1 159 412 V352 A76 76 0 0 1 92 276 V172 A76 76 0 0 1 168 96 Z" fill="#14B85F"/>
+<path d="M146 278 H206 L256 158 L306 278 H366" fill="none" stroke="#0F0F12" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

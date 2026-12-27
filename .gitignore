@@ -1,0 +1,80 @@
+# Gizli bilgiler
+.env
+.env.*
+*.pem
+client_secret*.json
+token*.json
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Veri ve çıktılar
+data/
+output/
+logs/
+
+# Modeller (normalde data/modeller altında)
+modeller/
+models/
+*.gguf
+*.bin
+*.safetensors
+*.onnx
+
+# Referans proje (sadece örnek, derlenmez)
+referans/
+
+# Denetim ekran görüntüleri (üretilir, depoyu şişirir)
+docs/denetim/
+
+# Derleme çıktıları
+build/
+dist/
+
+# Kaynak belgeler (ders transkriptleri vb., depoya girmez)
+docs/kaynak/
+
+# Geçici kilit dosyaları
+*.kilit
+
+# Şifreli anahtar deposu (asla yüklenmez)
+gizli.enc
+gizli.tuz
+
+# Örnek ortam dosyası depoda kalır
+!.env.example
+# Kişisel ayar dosyası depoya girmez (ilk çalıştırmada paket/config.varsayilan.yaml'dan üretilir)
+/config.yaml
+/config.yaml.kilit
+/config.yaml.yedek*
+gizli.enc
+gizli.tuz
+
+# Dışa aktarılan videolar (Edit Konsolu çıktıları)
+/yayinlar/
+
+# IDE / editör klasörleri
+.idea/
+.vscode/
+.antigravity/
+.cursor/
+.windsurf/
+.fleet/
+.vs/
+*.code-workspace
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Python / derleme artıkları
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+paket/windows/araclar/
+paket.tar.gz
+.gecici/
