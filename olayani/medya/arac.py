@@ -350,6 +350,8 @@ def calistir(komut, timeout=None, rss_mb=None, ikili=False):
     for t in ths[1:]:
         t.join(3)
     durum["dur"] = True
+    if durum["bellek"]:
+        ths[0].join(3)          # öldürme nedeni, sonuç dönmeden günlüğe yazılmış olsun
     _surec_birak(p)
     return Sonuc(p.returncode, (b"" if ikili else "").join(out), (b"" if ikili else "").join(err), durum["bellek"])
 

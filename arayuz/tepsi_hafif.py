@@ -153,6 +153,7 @@ def uygulamayi_baslat(arg: list[str] | None = None):
         cikti = subprocess.DEVNULL
     log_yaz(f"başlatılıyor: {' '.join(arg or []) or '(tam uygulama)'}")
     try:
+        if os.environ.get("OLAYANI_SUREC_ACMA") == "0": return None        # testler: gerçek program açılmaz
         return subprocess.Popen([sys.executable, str(KOD / "uygulama.py"), *(arg or [])], cwd=str(KOD), stdin=subprocess.DEVNULL,
                                 stdout=cikti, stderr=subprocess.STDOUT if cikti is not subprocess.DEVNULL else subprocess.DEVNULL, **kw)
     finally:

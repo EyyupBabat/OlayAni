@@ -76,7 +76,7 @@ def test_uygulamayi_baslat_log_ve_unix_bayragi(kok, monkeypatch):
     class P:
         def __init__(self, *a, **k): cagri.update(k)
     monkeypatch.setattr(subprocess, "Popen", P)
-    th.uygulamayi_baslat(["--tepside"])
+    monkeypatch.delenv("OLAYANI_SUREC_ACMA", raising=False); th.uygulamayi_baslat(["--tepside"])
     assert cagri["start_new_session"] is True and cagri["stdout"] not in (subprocess.DEVNULL, None) and cagri["stderr"] == subprocess.STDOUT
     assert "başlatılıyor: --tepside" in (kok / "logs" / "tepsi.log").read_text(encoding="utf-8")
 
@@ -89,7 +89,7 @@ def test_kod_veri_klasorunden_ayriyken_dogru_dosya_acilir(kok, monkeypatch, tmp_
     gelen = []
     monkeypatch.setattr(th, "KOK", tmp_path)
     monkeypatch.setattr(subprocess, "Popen", lambda a, **k: gelen.append(a))
-    th.uygulamayi_baslat(["--tepside"])
+    monkeypatch.delenv("OLAYANI_SUREC_ACMA", raising=False); th.uygulamayi_baslat(["--tepside"])
     assert Path(gelen[0][1]).is_file()
 
 
@@ -98,7 +98,7 @@ def test_uygulamayi_baslat_windows_bayraklari(kok, monkeypatch):
     class P:
         def __init__(self, *a, **k): cagri.update(k)
     monkeypatch.setattr(subprocess, "Popen", P); monkeypatch.setattr(th.os, "name", "nt")
-    th.uygulamayi_baslat(["--tepside"])
+    monkeypatch.delenv("OLAYANI_SUREC_ACMA", raising=False); th.uygulamayi_baslat(["--tepside"])
     assert cagri["creationflags"] & 0x200 and cagri["creationflags"] & 0x8 and "start_new_session" not in cagri
 
 

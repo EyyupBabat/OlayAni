@@ -86,7 +86,7 @@ def test_ust_surec_olunce_cocuk_olur(tmp_path):
     env = dict(os.environ, OLAYANI_KOK=str(tmp_path))
     r = subprocess.run([sys.executable, "-c", kod], capture_output=True, text=True, env=env, timeout=30)
     pid = int(r.stdout.split()[-1])
-    for _ in range(40):
+    for _ in range(200):         # yüklü bilgisayarda geç kapanabilir; gerçek öksüz 120 sn yaşar
         if not _canli_ffmpeg(pid):
             break
         time.sleep(0.1)

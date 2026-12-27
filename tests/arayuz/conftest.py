@@ -81,6 +81,12 @@ def bekci_kapali(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def gercek_program_acilmaz(monkeypatch):
+    """Pencere kapanınca tepsi süreci (gerçek uygulama.py) başlar: testte yüzlerce kopya birikip belleği bitiriyordu (28 Aralık 2026)."""
+    monkeypatch.setenv("OLAYANI_SUREC_ACMA", "0")
+
+
+@pytest.fixture(autouse=True)
 def ust_katman_hizli(monkeypatch):
     """Üst katman (uyarı kartı) zamanları testte sıfır: 5 sn kararlılık / animasyon beklenmez (modüller her testte yeniden yüklendiğinden ortamla). Zaman davranışını
     sınayan testler örnek üzerinde kendi değerini koyar."""

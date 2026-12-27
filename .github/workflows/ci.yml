@@ -21,11 +21,13 @@ jobs:
       - run: bash -n paket/linux/kur.sh && shellcheck -S warning paket/linux/kur.sh
       - run: bash paket/linux/kur_denetim.sh
   test:
-    name: test (${{ matrix.os }})
+    name: ${{ matrix.tur }} (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 70
     strategy:
       fail-fast: false
       matrix:
+        tur: [servis, arayuz]
         include:
           - os: ubuntu-latest
             py: .venv/bin/python
@@ -86,9 +88,6 @@ jobs:
         run: ${{ matrix.py }} -m olayani.sistem --duman
 
       # Her test dosyası ayrı süreçte (tests/calistir.py): bir dosyanın çökmesi ötekileri gizlemez.
-      - name: Servis testleri
-        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} ${{ matrix.py }} tests/calistir.py servis
-
-      - name: Arayüz testleri
-        if: ${{ !cancelled() }}
-        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} ${{ matrix.py }} tests/calistir.py arayuz
+      - name: Testler
+        timeout-minutes: 60
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} ${{ matrix.py }} tests/calistir.py ${{ matrix.tur }}
