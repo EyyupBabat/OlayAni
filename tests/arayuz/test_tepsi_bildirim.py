@@ -66,7 +66,7 @@ def test_tamamen_kapat_servis_tumunu_kapat_cagirir(tmp_path, monkeypatch, qtbot)
     (sahte / "olayani" / "__init__.py").write_text("")
     isaret = tmp_path / "cagrildi.txt"
     (sahte / "olayani" / "servis.py").write_text(f"def tumunu_kapat(ilerleme=None):\n    ilerleme('Dinleyici kapatılıyor…')\n    open({str(isaret)!r}, 'w').write('tamam')\n    return {{}}\n")
-    monkeypatch.setattr(th, "KOK", sahte)
+    monkeypatch.setattr(th, "KOK", sahte); monkeypatch.setattr(th, "KOD", sahte)
     app = QApplication.instance(); cikis = []
     monkeypatch.setattr(app, "quit", lambda: cikis.append(1))
     t = th.Tepsi(app, None)

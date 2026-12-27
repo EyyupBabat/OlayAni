@@ -81,6 +81,18 @@ def test_uygulamayi_baslat_log_ve_unix_bayragi(kok, monkeypatch):
     assert "başlatılıyor: --tepside" in (kok / "logs" / "tepsi.log").read_text(encoding="utf-8")
 
 
+def test_kod_veri_klasorunden_ayriyken_dogru_dosya_acilir(kok, monkeypatch, tmp_path):
+    """Kurulu düzen: OLAYANI_KOK=veri, kod app/ içinde. Tepsi süreci veri/uygulama.py arayıp açılamıyordu."""
+    import subprocess
+    from pathlib import Path
+    import arayuz.tepsi_hafif as th
+    gelen = []
+    monkeypatch.setattr(th, "KOK", tmp_path)
+    monkeypatch.setattr(subprocess, "Popen", lambda a, **k: gelen.append(a))
+    th.uygulamayi_baslat(["--tepside"])
+    assert Path(gelen[0][1]).is_file()
+
+
 def test_uygulamayi_baslat_windows_bayraklari(kok, monkeypatch):
     cagri = {}
     class P:

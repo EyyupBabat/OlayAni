@@ -19,6 +19,7 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
+KOD = Path(__file__).resolve().parent.parent      # programın kodu; kurulu düzende veri klasöründen (KOK) ayrıdır
 KOK = Path(os.environ.get("OLAYANI_KOK") or Path(__file__).resolve().parent.parent)
 AD = "Olay Anı"
 RENK = {"calisiyor": "#53FC18", "aciliyor": "#4DA3FF", "hata": "#E8264F", "yanit_vermiyor": "#FF9F43", "kapali": "#667380"}
@@ -89,7 +90,7 @@ def simge(renk: str) -> QIcon:
     """Uygulama simgesi + sağ altta durum noktası (yalnız QtGui)."""
     taban = QPixmap()
     for ad in ("olay-ani-64.png", "olay-ani-128.png", "olay-ani-256.png"):
-        if taban.load(str(KOK / "paket" / "simge" / ad)): break
+        if taban.load(str(KOD / "paket" / "simge" / ad)): break
     if taban.isNull():
         ic = QIcon.fromTheme("olay-ani")
         taban = ic.pixmap(64, 64) if not ic.isNull() else QPixmap(64, 64)
@@ -106,8 +107,8 @@ def python_komut(kod: str) -> tuple[str, list[str]]:
 
 def kapat_islemi(ebeveyn=None, ilerleme=None, bitti=None) -> QProcess:
     """`servis.tumunu_kapat(ilerleme)`'yi AYRI alt süreçte çalıştırır (arayüzü bloklamaz). ilerleme(metin), bitti(çıkış_kodu)."""
-    pr = QProcess(ebeveyn); pr.setWorkingDirectory(str(KOK)); pr.setProcessChannelMode(QProcess.MergedChannels)
-    env = QProcessEnvironment.systemEnvironment(); env.insert("PYTHONPATH", str(KOK) + os.pathsep + env.value("PYTHONPATH", "")); env.insert("PYTHONUTF8", "1"); pr.setProcessEnvironment(env)
+    pr = QProcess(ebeveyn); pr.setWorkingDirectory(str(KOD)); pr.setProcessChannelMode(QProcess.MergedChannels)
+    env = QProcessEnvironment.systemEnvironment(); env.insert("PYTHONPATH", str(KOD) + os.pathsep + env.value("PYTHONPATH", "")); env.insert("PYTHONUTF8", "1"); pr.setProcessEnvironment(env)
 
     def oku():
         for s in bytes(pr.readAll()).decode(errors="ignore").splitlines():
@@ -152,7 +153,7 @@ def uygulamayi_baslat(arg: list[str] | None = None):
         cikti = subprocess.DEVNULL
     log_yaz(f"başlatılıyor: {' '.join(arg or []) or '(tam uygulama)'}")
     try:
-        return subprocess.Popen([sys.executable, str(KOK / "uygulama.py"), *(arg or [])], cwd=str(KOK), stdin=subprocess.DEVNULL,
+        return subprocess.Popen([sys.executable, str(KOD / "uygulama.py"), *(arg or [])], cwd=str(KOD), stdin=subprocess.DEVNULL,
                                 stdout=cikti, stderr=subprocess.STDOUT if cikti is not subprocess.DEVNULL else subprocess.DEVNULL, **kw)
     finally:
         if cikti is not subprocess.DEVNULL: cikti.close()
@@ -236,8 +237,8 @@ class Tepsi(QObject):
         self._alt(DURDUR_KODU if kod in ("calisiyor", "aciliyor", "hata", "yanit_vermiyor") else BASLAT_KODU)
 
     def _alt(self, kod: str):
-        pr = QProcess(self); pr.setWorkingDirectory(str(KOK))
-        env = QProcessEnvironment.systemEnvironment(); env.insert("PYTHONPATH", str(KOK) + os.pathsep + env.value("PYTHONPATH", "")); pr.setProcessEnvironment(env)
+        pr = QProcess(self); pr.setWorkingDirectory(str(KOD))
+        env = QProcessEnvironment.systemEnvironment(); env.insert("PYTHONPATH", str(KOD) + os.pathsep + env.value("PYTHONPATH", "")); pr.setProcessEnvironment(env)
         pr.finished.connect(lambda *_: (self.yaz(), pr.deleteLater()))
         self.t.setToolTip(f"{AD}\nişleniyor…"); prog, arg = python_komut(kod); pr.start(prog, arg)
 
@@ -256,8 +257,8 @@ class Tepsi(QObject):
 
     def _bekci_isle(self, ne):
         if self._bekci_pr is not None: return
-        pr = QProcess(self); self._bekci_pr = pr; pr.setWorkingDirectory(str(KOK))
-        env = QProcessEnvironment.systemEnvironment(); env.insert("PYTHONPATH", str(KOK) + os.pathsep + env.value("PYTHONPATH", "")); pr.setProcessEnvironment(env)
+        pr = QProcess(self); self._bekci_pr = pr; pr.setWorkingDirectory(str(KOD))
+        env = QProcessEnvironment.systemEnvironment(); env.insert("PYTHONPATH", str(KOD) + os.pathsep + env.value("PYTHONPATH", "")); pr.setProcessEnvironment(env)
         def bitti(*_):
             ham = bytes(pr.readAllStandardOutput()).decode("utf-8", "replace"); self._bekci_pr = None; pr.deleteLater()
             if ne == "tik" and '"baslatildi"' in ham:

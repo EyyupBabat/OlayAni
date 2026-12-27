@@ -13,6 +13,7 @@
 - **Edit Konsolu:** video başlarken çökme ve giderek artan kasma düzeltildi; büyük videolar hafif bir önizlemeyle oynar.
 - **Kulaklık:** ses çıkışı değişince program yeni çıkışa geçer.
 - **Kanal sağlığı kartı:** YouTube > Analiz'de izlenmenin aniden düşüp düşmediğini gösterir.
+- **Tepsi simgesi:** pencere kapanınca simge kayboluyordu (kurulu programda yanlış klasörde aranıyordu); düzeldi.
 - Düzeltme: yapay zekâ önerilerine chat boş gidiyordu; Ayarlar'daki yazı kutularının altı kesiliyordu.
 
 Önceki sürümler: [Sürümler sayfası](../../releases).
