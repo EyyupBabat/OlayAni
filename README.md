@@ -186,5 +186,7 @@ basıp ne yapıştıracağını 10 adımda gösterir, sonunda bağlantıyı dene
 
 <div align="center">
 <br>
+<sub>Geliştiren: <a href="https://github.com/EyyupReis"><b>Eyyüp Babat</b></a></sub>
+<br>
 <sub><a href="CHANGELOG.md">Değişiklikler</a> · Lisans: <a href="LICENSE">MIT</a> · Üçüncü taraf bileşenler: <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a></sub>
 </div>
