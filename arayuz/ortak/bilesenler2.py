@@ -335,6 +335,13 @@ class BosDurum(QWidget):
             lay.addWidget(self.dugme, 0, Qt.AlignCenter)
         self._baslik_et = b
 
+    def minimumSizeHint(self):
+        """Açıklama o anki genişliğe sabitlenir (_yuksekler); en küçük genişliğe katılırsa kart bir daha daralamaz, yanındaki sütunu sıkıştırır."""
+        m = self.layout().contentsMargins()
+        en = max(200, self._baslik_et.minimumWidth(), self.dugme.minimumSizeHint().width() if self.dugme else 0) + m.left() + m.right()
+        h = super().minimumSizeHint()
+        return QSize(min(en, h.width()), h.height())
+
     def _yuksekler(self):
         """Sarılan metinler dar alanda alttan/üstten kesilmesin: gerçek genişliğe göre yükseklik ayır (denetim 10 Ara, madde 9)."""
         m = self.layout().contentsMargins()

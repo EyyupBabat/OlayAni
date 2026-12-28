@@ -270,10 +270,7 @@ class YouTubeHazirla(QFrame):
         v.setSpacing(8)
         h = QHBoxLayout()
         h.setSpacing(12)
-        ik = QLabel()
-        ik.setPixmap(piksel("youtube", 22, T.MARKA))
-        h.addWidget(ik)
-        h.addWidget(etiket("YouTube", "baslik2"), 1)
+        h.addWidget(etiket("YouTube", "baslik2"), 1)       # simge yalnız düğmede: kart dar sütuna sığsın
         self.b = dugme_kilitle(Dugme("YouTube'a hazırla", "birincil", "youtube", 40))
         self.b.clicked.connect(self.istek.emit)
         h.addWidget(self.b)

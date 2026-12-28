@@ -937,10 +937,9 @@ class OlayDetaySayfasi(Sayfa):
         if s == "S":
             # sağ sütunun en küçük genişliği (geniş yazı tipinde büyür) video sütunundan arta kalan yere sığmıyorsa: sıkışıp üst üste
             # binmesin diye "D2" (video + kartlar üstte, chat hemen altında tam genişlikte, gerisi altında). Chat'in kendi başlığı küçülebilir.
-            sag = max(w.minimumSizeHint().width() for w in (self.neden, self.kesit_karti, self.encok_b, self.grafik_b,
-                                                            self.yorum_b, self.klip_b, self.dosya_b, self.yt_hazir))
-            if sag > self.icerik_genislik() - 16 - 544:
-                s = "D2"
+            yer = self.icerik_genislik() - 16 - 578      # 578: video kutusu 544 + kart kenarları
+            if max(w.minimumSizeHint().width() for w in (self.neden, self.kesit_karti, self.encok_b, self.grafik_b, self.yorum_b, self.yt_hazir)) > yer:
+                s = "D2" if max(self.neden.minimumSizeHint().width(), self.kesit_karti.minimumSizeHint().width()) <= yer else "D"
         if s == "D" and not self.oynatici.tam_aktif:
             self.oynatici.sinif_ata("S", self.icerik_genislik() - 34)       # video kutusu genişliğe uyar
         if s == self._yerlesim or self.oynatici.tam_aktif:
