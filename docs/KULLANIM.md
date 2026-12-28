@@ -7,7 +7,7 @@ Shorts için malzeme hazırlar. Son seçimi her zaman sen yaparsın; YouTube'a h
 - **Windows:** GitHub'daki Sürümler (Releases) sayfasından `OlayAni-Kurulum-Windows.exe`'yi indir, çift tıkla, **İleri**'ye bas. "Tanınmayan uygulama"
   derse **Ek bilgi → Yine de çalıştır** (imza sertifikası ücretli olduğu için çıkar).
 - **Linux:** Sürümler sayfasından `kur.sh` ve `olayani-linux-….tar.gz` dosyalarını aynı klasöre indir, o klasörde `bash kur.sh`
-  (tek satır: `curl -fsSL https://raw.githubusercontent.com/EyyupReis/OlayAni/main/paket/linux/kur.sh | bash`)
+  (tek satır: `curl -fsSL https://raw.githubusercontent.com/EyyupBabat/OlayAni/main/paket/linux/kur.sh | bash`)
 - Program açılınca **kurulum sihirbazı** gelir (sonra: Ayarlar → Başlangıç → "Sihirbazı yeniden aç"):
   1. **Otomatik kurulum:** eksik her şey kendiliğinden iner ve kurulur; sen bir şey yapmazsın. Modeller (~5 GB) arka planda iner, istersen kapat.
   2. **Sabit adres:** "Giriş yap" → tarayıcıda Google/Microsoft/GitHub ile gir → "Funnel'ı aç" → açılan sayfada **Enable**. Üçüncü satır yeşil olunca İleri.

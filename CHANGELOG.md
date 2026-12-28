@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## Olay Anı 0.4.1 — 28 Aralık 2026
+
+- Projenin adresi değişti: indirme bağlantıları ve Linux kurulum komutu artık `EyyupBabat/OlayAni` üzerinden çalışır.
+- Geliştirenler: Eyyüp Babat ve Cuma Kaya. Programın çalışması 0.4.0 ile aynıdır.
+
 ## Olay Anı 0.4.0 — 28 Aralık 2026
 
 - **Otomatik YouTube yükleme:** Videoluk anlar kendiliğinden düzenlenir, başlığı ve açıklaması yazılır, kanala **gizli** yüklenir; herkese

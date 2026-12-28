@@ -14,7 +14,7 @@
 &nbsp;
 [![Kaynak kodu indir](https://img.shields.io/badge/Kaynak%20kod-ZIP-6B7385?style=for-the-badge&logo=github&logoColor=white&labelColor=0F0F12)](../../archive/refs/heads/main.zip)
 
-[![Testler](https://github.com/EyyupReis/OlayAni/actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
+[![Testler](https://github.com/EyyupBabat/OlayAni/actions/workflows/ci.yml/badge.svg?branch=main)](../../actions/workflows/ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-1F2330)
 ![Dil](https://img.shields.io/badge/aray%C3%BCz-T%C3%BCrk%C3%A7e-1F2330)
 ![Lisans](https://img.shields.io/badge/lisans-MIT-1F2330)
@@ -122,7 +122,7 @@ bash kur.sh
 **Tek komut:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EyyupReis/OlayAni/main/paket/linux/kur.sh | bash
+curl -fsSL https://raw.githubusercontent.com/EyyupBabat/OlayAni/main/paket/linux/kur.sh | bash
 ```
 
 - Arch, Ubuntu/Debian ve Fedora'da çalışır. Program, Python ortamı, ffmpeg, llama.cpp, yapay zekâ modelleri (~5 GB, ilerleme çubuğuyla,
@@ -186,7 +186,7 @@ basıp ne yapıştıracağını 10 adımda gösterir, sonunda bağlantıyı dene
 
 <div align="center">
 <br>
-<sub>Geliştiren: <a href="https://github.com/EyyupReis"><b>Eyyüp Babat</b></a></sub>
+<sub>Geliştirenler: <a href="https://github.com/EyyupBabat"><b>Eyyüp Babat</b></a> ve <a href="https://github.com/cumakaya0000"><b>Cuma Kaya</b></a></sub>
 <br>
 <sub><a href="CHANGELOG.md">Değişiklikler</a> · Lisans: <a href="LICENSE">MIT</a> · Üçüncü taraf bileşenler: <a href="THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a></sub>
 </div>

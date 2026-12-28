@@ -19,7 +19,7 @@
 |---|---|---|
 | **Windows kurulum** | `OlayAni-Kurulum-Windows.exe` | Çift tıkla, "İleri" de. Her şeyi kurar (yapay zekâ dosyaları ~5 GB kurulum sırasında resmi kaynaktan iner). |
 | **Linux kurulum** | `kur.sh` + `olayani-linux-SURUM.tar.gz` | İkisini aynı klasöre indir, o klasörde `bash kur.sh`. Her şeyi kurar ve programı açar. |
-| **Linux tek komut** | dosya yok | `curl -fsSL https://raw.githubusercontent.com/EyyupReis/OlayAni/main/paket/linux/kur.sh \| bash` |
+| **Linux tek komut** | dosya yok | `curl -fsSL https://raw.githubusercontent.com/EyyupBabat/OlayAni/main/paket/linux/kur.sh \| bash` |
 | **Kaynak kod** | aşağıdaki "Source code (zip)" | Yalnız kod (geliştiriciler için): README'deki "Kaynak koddan" bölümü |
 
 **Eski sürüme dönmek:** her sürüm bu sayfada ayrı durur. Bir sürümde sorun çıkarsa önceki sürümün kurulumunu indirip çalıştırman yeter;

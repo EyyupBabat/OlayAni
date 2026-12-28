@@ -5,7 +5,7 @@
 #   a) Sürümler sayfasından kur.sh + olayani-linux-<sürüm>.tar.gz dosyalarını AYNI klasöre indir, sonra:  bash kur.sh
 #      (betik yanındaki en yeni olayani-linux-*.tar.gz'yi kendiliğinden kullanır)
 #   b) tek komut:
-#      curl -fsSL https://raw.githubusercontent.com/EyyupReis/OlayAni/main/paket/linux/kur.sh | bash
+#      curl -fsSL https://raw.githubusercontent.com/EyyupBabat/OlayAni/main/paket/linux/kur.sh | bash
 #      (kod da gh ile indirilir: önce son sürüm arşivi, yoksa ana dal)
 #   bash kur.sh [--otomatik-baslat] [--modelsiz] [--cuda] [--sudo-sorma] [--acma]
 #     Varsayılan: her şeyi kurar = uygulama + Python ortamı + ffmpeg + llama.cpp + yapay zekâ modelleri (~5 GB, ilerleme çubuğu, kaldığı yerden sürer).
@@ -17,7 +17,7 @@
 # Ortam değişkenleri:
 #   OLAYANI_KAYNAK   yerel klasör ya da .tar.gz dosyası/adresi (yerel test; yoksa betiğin yanındaki arşiv, o da yoksa GitHub'dan indirilir)
 #   OLAYANI_ARSIV    indirilecek .tar.gz adresi (varsayılan: depo ana dalı)
-#   OLAYANI_DEPO     GitHub "sahip/depo" (varsayılan: EyyupReis/OlayAni)
+#   OLAYANI_DEPO     GitHub "sahip/depo" (varsayılan: EyyupBabat/OlayAni)
 #   OLAYANI_KURULUM_KOKU  kurulum kökü (varsayılan: ev klasöründe görünür ~/Programlar/OlayAni). XDG_DATA_HOME AÇIKÇA verilmişse kök $XDG_DATA_HOME/olayani olur.
 #   HTTPS_PROXY/HTTP_PROXY/ALL_PROXY saygı görür
 # Kurulanlar: <kök>/{app,venv,veri,araclar} (veri = modeller, ayarlar, çıktılar), ~/.local/bin/{olayani,olayani-kaldir}, ~/.local/share/applications/olay-ani.desktop, simgeler.
@@ -34,7 +34,7 @@ BIN="$HOME/.local/bin"
 UYG="$VERI_KOKU/applications"
 SIMGELER="$VERI_KOKU/icons/hicolor"
 OTO="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/olay-ani.desktop"
-DEPO="${OLAYANI_DEPO:-EyyupReis/OlayAni}"
+DEPO="${OLAYANI_DEPO:-EyyupBabat/OlayAni}"
 BOYUTLAR="16 24 32 48 64 128 256 512"
 SUDO_SOR=1
 
