@@ -90,6 +90,15 @@ def gecicileri_temizle(yas_sn=6 * 3600, gun=60, atla=()):
     return n
 
 
+def _yol_cevir(metin, gun_yolu, on, yeni_yol, ayrac=os.sep):
+    """JSON metnindeki "<gün>/<on>_SS-DD-SS_puanN" yollarını yeni_yol yapar. Yol dosyada JSON kaçışlıdır (Windows'ta ters bölü çift, ü -> \\u00fc olabilir)."""
+    for ascii_mi in (False, True):
+        def js(s): return json.dumps(s, ensure_ascii=ascii_mi)[1:-1]
+        hedef = js(yeni_yol)
+        metin = re.sub(re.escape(js(gun_yolu + ayrac + on + "_")) + r"\d\d-\d\d-\d\d_puan\d+", lambda _: hedef, metin)
+    return metin
+
+
 def eski_yollari_duzelt(gun=30):
     """Klasör yeniden adlandırılınca (puan değişti) içindeki *.json dosyalarda kalan eski mutlak yolları yeni ada çevirir
     (uretim_durumu.json 'yol' alanları vb.). Yalnız AYNI gün+numaranın başka adlı yollarını değiştirir. Dönüş: düzeltilen dosya sayısı."""
@@ -102,13 +111,12 @@ def eski_yollari_duzelt(gun=30):
             m = re.match(r"(\d{3}_.+)_\d\d-\d\d-\d\d_puan\d+$", k.name)
             if not m or not k.is_dir():
                 continue
-            kalip = re.compile(re.escape(str(d) + "/" + m[1] + "_") + r"\d\d-\d\d-\d\d_puan\d+")
             for j in k.glob("*.json"):
                 try:
                     if j.is_symlink() or j.stat().st_size > 2_000_000:
                         continue
                     metin = j.read_text(encoding="utf-8")
-                    yeni = kalip.sub(lambda x: str(k) if x.group(0) != str(k) else x.group(0), metin)
+                    yeni = _yol_cevir(metin, str(d), m[1], str(k))
                     if yeni != metin:
                         gecici = saglam.gecici_ad(j)
                         gecici.write_text(yeni, encoding="utf-8")

@@ -123,7 +123,8 @@ def test_eski_yollar_ve_gecici_temizligi(kok):
     k.mkdir(parents=True)
     (k / "uretim_durumu.json").write_text(json.dumps({"yol": str(gun / "001_yayinci_a_19-29-05_puan4" / "chat_tam.pdf")}))
     assert ol.eski_yollari_duzelt(2) == 1
-    assert str(k) in (k / "uretim_durumu.json").read_text() and "puan4/" not in (k / "uretim_durumu.json").read_text()
+    assert json.loads((k / "uretim_durumu.json").read_text())["yol"] == str(k / "chat_tam.pdf")
+    assert ol.eski_yollari_duzelt(2) == 0
     eski, taze = k / ".kesit_gecici", k / ".kapak_kaynak"
     for p in (eski, taze):
         p.mkdir()
@@ -135,6 +136,16 @@ def test_eski_yollar_ve_gecici_temizligi(kok):
     assert ol.gecicileri_temizle(atla=[k]) == 0
     assert ol.gecicileri_temizle() == 1
     assert not eski.exists() and taze.exists() and (k / ".baska").exists()
+
+
+@pytest.mark.parametrize("ascii_mi", [True, False])
+@pytest.mark.parametrize("a,g", [("\\", "C:\\Kullanıcı\\çıktı\\2026-12-28"), ("/", "/ev/çıktı/2026-12-28")])
+def test_yol_cevir_windows_ve_linux(kok, ascii_mi, a, g):
+    ol = importlib.import_module("olayani.olaylar")
+    yeni = g + a + "001_x_19-29-05_puan36"
+    baska = g + a + "002_x_19-29-05_puan4"
+    m = json.dumps({"yol": g + a + "001_x_19-29-05_puan4" + a + "c.pdf", "b": baska}, ensure_ascii=ascii_mi)
+    assert json.loads(ol._yol_cevir(m, g, "001_x", yeni, a)) == {"yol": yeni + a + "c.pdf", "b": baska}
 
 
 def test_klasor_adi_meta_ile_ayni_yuvarlar(kok):
